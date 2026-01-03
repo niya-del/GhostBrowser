@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Envoyer un message</title>
+    <script>
+        // Check if user is logged in
+        window.onload = function() {
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'login.html';
+            }
+        };
+        
+        function sendMessage(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const recipient = document.querySelector('input[name="recipient"]').value;
+            const message = document.querySelector('textarea[name="message"]').value;
+            
+            // Simulate sending message
+            alert('Message envoyé à ' + recipient + ':\n' + message);
+            
+            // Redirect back to dashboard
+            window.location.href = 'dashboard_success.html';
+        }
+        
+        function goBack() {
+            window.location.href = 'dashboard_success.html';
+        }
+    </script>
+</head>
+<body>
+    <h1>Envoyer un message</h1>
+    <form onsubmit="sendMessage(event)">
+        <input type="text" name="recipient" placeholder="Destinataire" required><br>
+        <textarea name="message" placeholder="Votre message" required></textarea><br>
+        <button type="submit">Envoyer</button>
+    </form>
+    <button onclick="goBack()">Retour au tableau de bord</button>
+</body>
+</html>

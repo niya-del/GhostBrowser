@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Créer une publication</title>
+    <script>
+        // Check if user is logged in
+        window.onload = function() {
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'login.html';
+            }
+        };
+        
+        function createPost(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const title = document.querySelector('input[name="title"]').value;
+            const content = document.querySelector('textarea[name="content"]').value;
+            
+            // Simulate creating post
+            alert('Publication créée:\nTitre: ' + title + '\nContenu: ' + content);
+            
+            // Redirect back to dashboard
+            window.location.href = 'dashboard_success.html';
+        }
+        
+        function goBack() {
+            window.location.href = 'dashboard_success.html';
+        }
+    </script>
+</head>
+<body>
+    <h1>Créer une publication</h1>
+    <form onsubmit="createPost(event)">
+        <input type="text" name="title" placeholder="Titre" required><br>
+        <textarea name="content" placeholder="Contenu de la publication" required></textarea><br>
+        <button type="submit">Publier</button>
+    </form>
+    <button onclick="goBack()">Retour au tableau de bord</button>
+</body>
+</html>

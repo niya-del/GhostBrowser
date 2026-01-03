@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tableau de bord</title>
+    <script>
+        // Check if user is logged in
+        window.onload = function() {
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'login.html';
+            }
+            
+            // Update welcome message with username
+            const username = localStorage.getItem('username');
+            if (username) {
+                document.querySelector('h1').textContent = 'Bienvenue, ' + username + '!';
+                document.querySelector('p').textContent = 'Connecté en tant que: ' + username;
+            }
+        };
+        
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+    <h1>Bienvenue, Admin!</h1>
+    <nav>
+        <a href="message.html">Envoyer un message</a> |
+        <a href="post.html">Créer une publication</a>
+    </nav>
+    <p>Connecté en tant que: admin</p>
+    <button onclick="logout()">Se déconnecter</button>
+</body>
+</html>
